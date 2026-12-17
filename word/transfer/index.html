@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>用轉帳加入創始會員｜iamfeeling™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<!--
+  這一頁不放帳號；轉帳資訊放在 Google 表單「送出後的確認訊息」裡。
+  表單連結在「填寫表單，取得轉帳資訊」按鈕。
+-->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c-bg:#fafaf8; --c-text:#1a1a18; --c-sub:#666660; --c-ter:#999992; --c-border:#e0e0d8;
+    --c-green:#1D9E75;
+    --r-sm:8px; --r-lg:16px;
+    --bg:#0D0E1A; --bg-mid:#13152A;
+    --amber:#C8A96E; --smoke:#8B8FA8; --t-text:#F0EEE8; --t-dim:#C4C2BC;
+    --line:rgba(200,169,110,0.18);
+    --serif:'Noto Serif TC','Georgia',serif; --sans:'Noto Sans TC',sans-serif;
+  }
+
+  html { scroll-behavior:smooth; }
+  body { background:var(--c-bg); color:var(--c-text); font-family:var(--sans); font-size:16px; line-height:1.8; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+
+  /* NAV */
+  .nav { position:sticky; top:0; z-index:100; background:var(--c-bg); border-bottom:.5px solid var(--c-border); }
+  .nav-inner { max-width:900px; margin:0 auto; padding:0 1.25rem; height:52px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { display:flex; align-items:center; text-decoration:none; }
+  .nav-logo img { width:44px; height:44px; object-fit:contain; }
+  .nav-links { display:flex; align-items:center; }
+  .nav-links a { font-size:13px; color:var(--c-sub); text-decoration:none; padding:6px 14px; border-radius:var(--r-sm); transition:color .15s, background .15s; white-space:nowrap; }
+  .nav-links a:hover { color:var(--c-text); background:#f0f0ec; }
+  .nav-links a.nav-cta { background:var(--c-green); color:#fff; margin-left:6px; }
+  .nav-links a.nav-cta:hover { opacity:.88; background:var(--c-green); }
+  .nav-tag { font-size:12px; color:var(--c-ter); letter-spacing:.08em; margin-left:12px; }
+  .nav-left { display:flex; align-items:center; }
+  .nav-links a.nav-login { font-size:12px; color:var(--c-ter); }
+  .nav-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+  .nav-toggle span { display:block; width:20px; height:1.5px; background:var(--c-text); }
+
+  /* HEAD (dark band, same family as the price section) */
+  .head { background:var(--bg); color:var(--t-text); text-align:center; padding:72px 28px 64px; }
+  .head .label { font-size:11px; font-weight:300; letter-spacing:.22em; color:var(--amber); margin-bottom:24px; }
+  .head h1 { font-family:var(--serif); font-size:clamp(1.6rem,5vw,2.3rem); font-weight:300; line-height:1.5; letter-spacing:.08em; margin-bottom:20px; }
+  .head .specs { font-size:12px; font-weight:300; color:var(--smoke); letter-spacing:.12em; line-height:2; }
+  .head .specs b { font-family:var(--serif); font-weight:300; font-size:1.5rem; color:var(--amber); letter-spacing:.04em; margin-right:8px; }
+
+  /* BODY */
+  .wrap { max-width:600px; margin:0 auto; padding:64px 28px 24px; }
+  .section-label { font-size:11px; letter-spacing:.22em; color:var(--c-ter); margin-bottom:20px; }
+  .wrap p { font-size:15px; font-weight:300; color:var(--c-sub); margin-bottom:16px; line-height:1.95; letter-spacing:.01em; }
+  .wrap p strong { font-weight:500; color:var(--c-text); }
+  .text-link { color:var(--c-green); text-decoration:none; font-size:14px; letter-spacing:.04em; }
+  .text-link:hover { text-decoration:underline; }
+
+  .steps { list-style:none; margin:8px 0 36px; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; padding:20px 0 20px 3rem; border-bottom:.5px solid var(--c-border); font-size:15px; font-weight:300; color:var(--c-sub); line-height:1.95; }
+  .steps li:last-child { border-bottom:none; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:20px; font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--amber); }
+  .steps li b { display:block; font-family:var(--serif); font-weight:400; font-size:1rem; color:var(--c-text); margin-bottom:4px; }
+  .steps .mail { display:block; margin-top:10px; padding:14px 16px; background:#fff; border:.5px solid var(--c-border); border-radius:var(--r-sm); font-size:13px; color:var(--c-sub); line-height:1.9; }
+
+  .cta { text-align:center; margin:8px 0 48px; }
+  .btn-line { display:inline-block; font-size:13px; letter-spacing:.14em; color:var(--c-green); text-decoration:none; border:1px solid var(--c-green); padding:13px 32px; border-radius:var(--r-sm); }
+  .btn-line:hover { background:var(--c-green); color:#fff; }
+
+  .notes { border-top:.5px solid var(--c-border); padding-top:28px; }
+  .notes ul { list-style:none; }
+  .notes li { font-size:14px; font-weight:300; color:var(--c-sub); line-height:1.95; padding-left:1.1em; position:relative; margin-bottom:8px; }
+  .notes li::before { content:'・'; position:absolute; left:0; }
+
+  /* FOOTER */
+  footer { background:var(--c-bg); border-top:.5px solid var(--c-border); padding:2.5rem 1.25rem; text-align:center; margin-top:56px; }
+  .footer-tagline { font-family:var(--serif); font-size:14px; font-weight:300; font-style:italic; color:var(--c-sub); letter-spacing:.04em; line-height:1.9; margin-bottom:16px; }
+  .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 24px; margin-bottom:20px; font-size:13px; }
+  .footer-links a { color:var(--c-green); text-decoration:none; }
+  .footer-links a:hover { text-decoration:underline; }
+  .contact { font-size:13px; color:var(--c-sub); margin-bottom:14px; }
+  .footer-copy { font-size:12px; color:var(--c-ter); letter-spacing:.04em; }
+
+  @media (max-width:600px){
+    .nav-links { display:none; position:absolute; top:52px; left:0; right:0; background:var(--c-bg); border-bottom:.5px solid var(--c-border); flex-direction:column; align-items:flex-start; padding:.75rem 1.25rem 1rem; gap:2px; }
+    .nav-links.open { display:flex; }
+    .nav-links a { width:100%; padding:10px 12px; }
+    .nav-links a.nav-cta { margin-left:0; margin-top:6px; text-align:center; }
+    .nav-toggle { display:flex; }
+    .nav-tag { display:none; }
+    .head { padding:56px 22px 52px; }
+    .wrap { padding:48px 22px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left"><a href="/" class="nav-logo"><img src="/logo.png" alt="iamfeeling™"></a><span class="nav-tag">從已經在的你，造自己的字。</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="選單"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="/word/">造自己的字</a>
+      <a href="/word/#sample">免費體會一次</a>
+      <a href="/word/chai/">拆卸</a>
+      <a href="/word/about/">關於</a>
+      <a href="/word/#join" class="nav-cta">成為創始會員</a>
+      <a href="https://iamfeeling-members.pages.dev/" class="nav-login">會員登入</a>
+    </div>
+  </div>
+</nav>
+
+<header class="head">
+  <p class="label">創始會員</p>
+  <h1>用轉帳加入</h1>
+  <p class="specs"><b>NT$800</b>創始會員價 · 一次付清<br>名額 50 位，額滿即關閉<br>會員期間至 2027 年 11 月 18 日</p>
+</header>
+
+<main class="wrap">
+  <p class="section-label">在台灣，可以這樣加入</p>
+  <p>這是台灣的轉帳方式，由我個人收款。內容和價格，與<a class="text-link" href="/word/#join">產品頁</a>相同。</p>
+
+  <ol class="steps">
+    <li><b>填寫表單</b>填好姓名和 Email，送出後，畫面會顯示轉帳資訊，請截圖或抄下來。Email 請填你之後要登入會員區的那一個。</li>
+    <li><b>轉帳 NT$800</b>照畫面上的資訊轉帳。轉帳後，請寄一封信到 contact@iamfeeling.com，我才對得到你的款項：
+      <span class="mail">主旨：轉帳確認<br>內容：姓名、轉帳日期、轉出帳號後五碼</span>
+    </li>
+    <li><b>收到開通信</b>確認收款後，我會在 24 小時內，把會員區入口與日記模板連結，寄到你表單填的 email。</li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSfXzYt8phfle6gMLNzCcGCfciar_j3CyjWEASCByC04D2U-bg/viewform" target="_blank" rel="noopener">填寫表單，取得轉帳資訊 →</a>
+  </div>
+
+  <div class="notes">
+    <p class="section-label">請先看</p>
+    <ul>
+      <li>名額 50 位，是轉帳與刷卡合計。如果你轉帳時名額已滿，款項會全額退回。</li>
+      <li>呼吸音檔付款後就能使用，因此不接受退款。想先確認合不合，請從<a class="text-link" href="/word/sample/fool/">愚者樣頁</a>開始。</li>
+      <li>如果你在台灣以外，請直接在<a class="text-link" href="/word/#join">產品頁</a>用信用卡付款。</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-tagline">造自己的字，從這裡開始。</p>
+  <div class="footer-links">
+    <a href="/word/#sample">免費體會一次</a>
+    <a href="/word/#join">成為創始會員</a>
+    <a href="/word/chai/">拆卸</a>
+    <a href="/word/about/">關於</a>
+  </div>
+  <p class="contact">聯絡：<a class="text-link" href="mailto:contact@iamfeeling.com">contact@iamfeeling.com</a></p>
+  <p class="footer-copy">iamfeeling™</p>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
