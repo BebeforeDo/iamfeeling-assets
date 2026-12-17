@@ -138,6 +138,10 @@
   .inc b { font-weight:400; color:var(--amber); font-size:11px; letter-spacing:.2em; flex-shrink:0; width:3.2em; padding-top:2px; }
   .price-policy { font-size:12px; color:var(--smoke); line-height:1.95; border-top:1px solid var(--line); padding-top:20px; }
   .cta-wrap { text-align:center; }
+  .pay-label { font-size:12px; font-weight:300; letter-spacing:.2em; color:var(--smoke); margin-bottom:18px; }
+  .pay-options { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .pay-options .btn-primary { min-width:210px; text-align:center; }
+  .pay-options small { display:block; font-size:11px; letter-spacing:.1em; opacity:.75; margin-top:4px; }
   .sessions-note { font-size:12px; color:var(--smoke); margin-top:28px; padding-top:24px; border-top:1px solid var(--line); line-height:1.9; }
 
   /* FAQ */
@@ -345,10 +349,13 @@
     </div>
 
     <div class="cta-wrap">
-      <a class="btn-primary" href="https://buy.stripe.com/6oU7sL86A9JMa8m4DKdIA04" target="_blank" rel="noopener">成為創始會員</a>
-      <div style="margin-top:20px;"><a class="link-quiet" href="/word/transfer/">在台灣？也可以用轉帳加入</a></div>
+      <p class="pay-label">成為創始會員，選擇付款方式</p>
+      <div class="pay-options">
+        <a class="btn-primary" href="https://buy.stripe.com/6oU7sL86A9JMa8m4DKdIA04" target="_blank" rel="noopener">信用卡付款<small>海外與台灣都可以</small></a>
+        <a class="btn-primary" href="/word/transfer/">台灣轉帳<small>填表單後轉帳</small></a>
+      </div>
     </div>
-    <p class="sessions-note">付款後，我會在 24 小時內，把會員區入口與日記模板連結，寄到你付款時填的 email。</p>
+    <p class="sessions-note">付款後，我會在 24 小時內（轉帳則從確認收款起算），把會員區入口與日記模板連結，寄到你付款時填的 email。</p>
   </div>
 </div>
 
